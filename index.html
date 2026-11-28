@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Prabhavale Menu</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #8B0000;
+        }
+
+        .table {
+            text-align: center;
+            background: white;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .item {
+            background: white;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            color: #8B0000;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #8B0000;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+        }
+
+        #cart {
+            background: white;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        .whatsapp {
+            width: 100%;
+            background-color: #25D366;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        #total {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: right;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🍽️ HOTEL PRABHAVALE</h1>
+
+<div class="table">
+    <b id="tableNumber">Table No. 1</b>
+</div>
+
+<h2>Menu</h2>
+
+<div class="item">
+    <div>
+        <b>Mutton Fry Thali</b><br>
+        <span class="price">₹320</span>
+    </div>
+    <button onclick="addItem('Mutton Fry Thali', 320)">+ Add</button>
+</div>
+
+<div class="item">
+    <div>
+        <b>Mutton Masala Thali</b><br>
+        <span class="price">₹320</span>
+    </div>
+    <button onclick="addItem('Mutton Masala Thali', 320)">+ Add</button>
+</div>
+
+<div class="item">
+    <div>
+        <b>Chicken Fry Thali</b><br>
+        <span class="price">₹280</span>
+    </div>
+    <button onclick="addItem('Chicken Fry Thali', 280)">+ Add</button>
+</div>
+
+<div class="item">
+    <div>
+        <b>Chicken Masala Thali</b><br>
+        <span class="price">₹280</span>
+    </div>
+    <button onclick="addItem('Chicken Masala Thali', 280)">+ Add</button>
+</div>
+
+<div class="item">
+    <div>
+        <b>Anda Curry Thali</b><br>
+        <span class="price">₹170</span>
+    </div>
+    <button onclick="addItem('Anda Curry Thali', 170)">+ Add</button>
+</div>
+
+<div class="item">
+    <div>
+        <b>Veg Thali</b><br>
+        <span class="price">₹150</span>
+    </div>
+    <button onclick="addItem('Veg Thali', 150)">+ Add</button>
+</div>
+
+<div class="item">
+    <div>
+        <b>Kheema Chapati</b><br>
+        <span class="price">₹100</span>
+    </div>
+    <button onclick="addItem('Kheema Chapati', 100)">+ Add</button>
+</div>
+
+<div id="cart">
+
+    <h2>🛒 Your Order</h2>
+
+    <div id="orders">
+        Your cart is empty.
+    </div>
+
+    <p id="total">Total: ₹0</p>
+
+    <button class="whatsapp" onclick="sendOrder()">
+        📲 SEND ORDER ON WHATSAPP
+    </button>
+
+</div>
+
+<script>
+
+var orders = {};
+var total = 0;
+
+function addItem(name, price) {
+
+    if (orders[name]) {
+        orders[name] = orders[name] + 1;
+    } else {
+        orders[name] = 1;
+    }
+
+    total = total + price;
+
+    showOrders();
+}
+
+function showOrders() {
+
+    var text = "";
+
+    for (var item in orders) {
+        text = text + item + " × " + orders[item] + "<br>";
+    }
+
+    document.getElementById("orders").innerHTML = text;
+
+    document.getElementById("total").innerHTML =
+        "Total: ₹" + total;
+}
+
+function sendOrder() {
+
+    if (total == 0) {
+        alert("Please add an item first.");
+        return;
+    }
+
+    var message = "HOTEL PRABHAVALE\n";
+    message = message + "Table No. 1\n\n";
+    message = message + "ORDER:\n";
+
+    for (var item in orders) {
+        message = message +
+            item +
+            " × " +
+            orders[item] +
+            "\n";
+    }
+
+    message = message +
+        "\nTotal: ₹" +
+        total;
+
+    /* Hotel Prabhavale WhatsApp number */
+    var phone = "918999685800";
+
+    var url =
+        "https://wa.me/" +
+        phone +
+        "?text=" +
+        encodeURIComponent(message);
+
+    window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>                          
